@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../CSS/estilo.css">
+    <title>Gestión de Usuarios - Level-Up Gamer</title>
+</head>
+<body>
+    <header>
+        <!-- Logo y nombre del sitio -->
+        <div class="logo">
+            <span id="texto_Encabezado">Level-up_gamer</span>
+            <img src="../img/Level-up_gamer.png" alt="Logo" class="logo-img">
+        </div>
+        <!-- Barra de navegación principal -->
+        <nav class="main-nav">
+            <ul>
+                <li><a id="texto_Encabezado" href="admin.html">Panel Admin</a></li>
+                <li><a id="texto_Encabezado" href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="admin-panel">
+            <!-- Título principal de la sección -->
+            <h1>Gestión de Usuarios</h1>
+            <!-- Formulario para agregar o editar usuarios -->
+            <form id="usuarioForm" style="margin-bottom:30px;">
+                <div class="form-group">
+                    <label for="run">RUN*</label>
+                    <input type="text" id="run" name="run" required minlength="7" maxlength="9" class="form-input" placeholder="Ej: 19011022K">
+                </div>
+                <div class="form-group">
+                    <label for="nombre">Nombre*</label>
+                    <input type="text" id="nombre" name="nombre" required maxlength="50" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="apellidos">Apellidos*</label>
+                    <input type="text" id="apellidos" name="apellidos" required maxlength="100" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="correo">Correo*</label>
+                    <input type="email" id="correo" name="correo" required maxlength="100" class="form-input" placeholder="usuario@duoc.cl">
+                </div>
+                <div class="form-group">
+                    <label for="fechaNacimiento">Fecha Nacimiento</label>
+                    <input type="date" id="fechaNacimiento" name="fechaNacimiento" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="tipoUsuario">Tipo de Usuario*</label>
+                    <select id="tipoUsuario" name="tipoUsuario" required class="form-select">
+                        <option value="">Seleccione...</option>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Cliente">Cliente</option>
+                        <option value="Vendedor">Vendedor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="region">Región*</label>
+                    <select id="region" name="region" required class="form-select"></select>
+                </div>
+                <div class="form-group">
+                    <label for="comuna">Comuna*</label>
+                    <select id="comuna" name="comuna" required class="form-select"></select>
+                </div>
+                <div class="form-group">
+                    <label for="direccion">Dirección*</label>
+                    <input type="text" id="direccion" name="direccion" required maxlength="300" class="form-input">
+                </div>
+                <div style="margin-top:15px; display:flex; gap:10px;">
+                    <button type="submit" id="guardarBtn" class="button">Guardar usuario</button>
+                    <button type="button" id="cancelarBtn" style="display:none;" class="button">Cancelar edición</button>
+                </div>
+            </form>
+            <table id="tablaUsuarios" class="product-table" style="width:100%; border-collapse:collapse; background-color:#1E90FF; box-shadow:0 4px 16px rgba(0,0,0,0.15); border-radius:10px; overflow:hidden;">
+                <thead style="background-color:#39FF14; color:#000;">
+                    <tr>
+                        <th>RUN</th>
+                        <th>Nombre</th>
+                        <th>Apellidos</th>
+                        <th>Correo</th>
+                        <th>Fecha Nacimiento</th>
+                        <th>Tipo Usuario</th>
+                        <th>Región</th>
+                        <th>Comuna</th>
+                        <th>Dirección</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+        <script>
+        // Usar funciones importadas de main.js para cargar regiones y comunas
+        document.addEventListener('DOMContentLoaded', function() {
+            window.LevelUpGamer.cargarRegiones();
+            document.getElementById('region').addEventListener('change', function() {
+                window.LevelUpGamer.cargarComunas();
+            });
+        });
+        // CRUD
+        let editId = null;
+        // Renderiza la tabla de usuarios en pantalla
+        function renderTablaUsuarios() {
+            const usuarios = window.LevelUpGamer.readUsuarios ? window.LevelUpGamer.readUsuarios() : [];
+            const tbody = document.querySelector('#tablaUsuarios tbody');
+            tbody.innerHTML = '';
+            usuarios.forEach(u => {
+                const tr = document.createElement('tr');
+                // Crea una celda con estilos y alineación
+                function createCell(content, align='center') {
+                    const td = document.createElement('td');
+                    td.textContent = content;
+                    td.style.padding = '12px 8px';
+                    td.style.border = '1px solid #39FF14';
+                    td.style.background = '#1E90FF';
+                    td.style.textAlign = align;
+                    return td;
+                }
+                tr.appendChild(createCell(u.run));
+                tr.appendChild(createCell(u.nombre));
+                tr.appendChild(createCell(u.apellidos));
+                tr.appendChild(createCell(u.correo));
+                tr.appendChild(createCell(u.fechaNacimiento || ''));
+                tr.appendChild(createCell(u.tipoUsuario));
+                tr.appendChild(createCell(u.region));
+                tr.appendChild(createCell(u.comuna));
+                tr.appendChild(createCell(u.direccion));
+                // Acciones: editar y eliminar usuario
+                const tdAcciones = document.createElement('td');
+                tdAcciones.style.padding = '12px 8px';
+                tdAcciones.style.border = '1px solid #39FF14';
+                tdAcciones.style.background = '#1E90FF';
+                tdAcciones.style.textAlign = 'center';
+                const btnEditar = document.createElement('button');
+                btnEditar.className = 'button';
+                btnEditar.textContent = 'Editar';
+                btnEditar.style.marginRight = '6px';
+                btnEditar.onclick = function() { editarUsuario(u.id); };
+                const btnEliminar = document.createElement('button');
+                btnEliminar.className = 'button';
+                btnEliminar.textContent = 'Eliminar';
+                btnEliminar.onclick = function() { eliminarUsuario(u.id); };
+                tdAcciones.appendChild(btnEditar);
+                tdAcciones.appendChild(btnEliminar);
+                tr.appendChild(tdAcciones);
+                tbody.appendChild(tr);
+            });
+        }
+        document.getElementById('usuarioForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Obtiene los valores del formulario y realiza validaciones
+            const run = document.getElementById('run').value.trim();
+            const nombre = document.getElementById('nombre').value.trim();
+            const apellidos = document.getElementById('apellidos').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const fechaNacimiento = document.getElementById('fechaNacimiento').value;
+            const tipoUsuario = document.getElementById('tipoUsuario').value;
+            const region = document.getElementById('region').value;
+            const comuna = document.getElementById('comuna').value;
+            const direccion = document.getElementById('direccion').value.trim();
+            // Validaciones de los campos
+            if (!window.LevelUpGamer.validarRun(run)) { alert('RUN inválido. Ejemplo: 19011022K'); return; }
+            if (!nombre || nombre.length > 50) { alert('Nombre requerido y máximo 50 caracteres'); return; }
+            if (!apellidos || apellidos.length > 100) { alert('Apellidos requeridos y máximo 100 caracteres'); return; }
+            if (!window.LevelUpGamer.validarCorreo(correo) || correo.length > 100) { alert('Correo inválido o excede 100 caracteres'); return; }
+            if (!tipoUsuario) { alert('Tipo de usuario requerido'); return; }
+            if (!region) { alert('Región requerida'); return; }
+            if (!comuna) { alert('Comuna requerida'); return; }
+            if (!direccion || direccion.length > 300) { alert('Dirección requerida y máximo 300 caracteres'); return; }
+            // Crea el objeto usuario
+            const usuario = { run, nombre, apellidos, correo, fechaNacimiento, tipoUsuario, region, comuna, direccion };
+            if (editId) {
+                // Actualiza el usuario existente
+                window.LevelUpGamer.updateUsuario(editId, usuario);
+                editId = null;
+                document.getElementById('guardarBtn').textContent = 'Guardar usuario';
+                document.getElementById('cancelarBtn').style.display = 'none';
+            } else {
+                // Crea un nuevo usuario
+                if (window.LevelUpGamer.createUsuario) window.LevelUpGamer.createUsuario(usuario);
+            }
+            this.reset();
+            renderTablaUsuarios();
+        });
+        function editarUsuario(id) {
+            // Carga los datos del usuario en el formulario para editar
+            const u = window.LevelUpGamer.readUsuarios ? window.LevelUpGamer.readUsuarios().find(x => x.id === id) : null;
+            if (!u) return;
+            editId = id;
+            document.getElementById('run').value = u.run;
+            document.getElementById('nombre').value = u.nombre;
+            document.getElementById('apellidos').value = u.apellidos;
+            document.getElementById('correo').value = u.correo;
+            document.getElementById('fechaNacimiento').value = u.fechaNacimiento || '';
+            document.getElementById('tipoUsuario').value = u.tipoUsuario;
+            document.getElementById('region').value = u.region;
+            window.LevelUpGamer.cargarComunas();
+            document.getElementById('comuna').value = u.comuna;
+            document.getElementById('direccion').value = u.direccion;
+            document.getElementById('guardarBtn').textContent = 'Actualizar usuario';
+            document.getElementById('cancelarBtn').style.display = 'inline-block';
+        }
+        function eliminarUsuario(id) {
+            // Elimina un usuario de la lista
+            if (confirm('¿Seguro que deseas eliminar este usuario?')) {
+                if (window.LevelUpGamer.deleteUsuario) window.LevelUpGamer.deleteUsuario(id);
+                renderTablaUsuarios();
+            }
+        }
+        document.getElementById('cancelarBtn').addEventListener('click', function() {
+            // Cancela la edición y limpia el formulario
+            editId = null;
+            document.getElementById('usuarioForm').reset();
+            document.getElementById('guardarBtn').textContent = 'Guardar usuario';
+            this.style.display = 'none';
+        });
+        renderTablaUsuarios();
+    // Inicializa la tabla al cargar la página
+    renderTablaUsuarios();
+    </script>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <!-- ...existing code... -->
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>

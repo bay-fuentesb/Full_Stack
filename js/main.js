@@ -208,9 +208,129 @@ window.LevelUpGamer = {
     navigateWithData,
     getNavigationData,
     navigateWithDelay
+    ,redirectIfAdminLogin // Añadido para redirección admin
+    // CRUD Usuarios
+    ,usuarios: []
+    ,createUsuario: function(usuario) {
+        usuario.id = Date.now();
+        this.usuarios.push(usuario);
+        return usuario;
+    }
+    ,readUsuarios: function() {
+        return this.usuarios;
+    }
+    ,updateUsuario: function(id, nuevoUsuario) {
+        const idx = this.usuarios.findIndex(u => u.id === id);
+        if (idx !== -1) {
+            this.usuarios[idx] = { ...this.usuarios[idx], ...nuevoUsuario };
+            return true;
+        }
+        return false;
+    }
+    ,deleteUsuario: function(id) {
+        const idx = this.usuarios.findIndex(u => u.id === id);
+        if (idx !== -1) {
+            this.usuarios.splice(idx, 1);
+            return true;
+        }
+        return false;
+    }
+    // CRUD Productos
+    ,productos: []
+    ,createProducto: function(producto) {
+        producto.id = Date.now();
+        this.productos.push(producto);
+        return producto;
+    }
+    ,readProductos: function() {
+        return this.productos;
+    }
+    ,updateProducto: function(id, nuevoProducto) {
+        const idx = this.productos.findIndex(p => p.id === id);
+        if (idx !== -1) {
+            this.productos[idx] = { ...this.productos[idx], ...nuevoProducto };
+            return true;
+        }
+        return false;
+    }
+    ,deleteProducto: function(id) {
+        const idx = this.productos.findIndex(p => p.id === id);
+        if (idx !== -1) {
+            this.productos.splice(idx, 1);
+            return true;
+        }
+        return false;
+    }
+    // Obtener productos disponibles (stock > 0)
+    ,getProductosDisponibles: function() {
+        return this.productos.filter(p => p.stock > 0);
+    }
+    // Validación RUN
+    ,validarRun: function(run) {
+        if (!run || run.length < 7 || run.length > 9) return false;
+        return /^[0-9]{7,8}[0-9Kk]$/.test(run);
+    }
+    // Validación correo
+    ,validarCorreo: function(correo) {
+        return /@(duocuc\.cl|profesor\.duocuc\.cl|duoc\.cl|profesor\.duoc\.cl|gmail\.com)$/.test(correo);
+    }
+    // Regiones y comunas oficiales de Chile
+    ,regiones: [
+        { nombre: 'Arica y Parinacota', comunas: ['Arica', 'Camarones', 'Putre', 'General Lagos'] },
+        { nombre: 'Tarapacá', comunas: ['Iquique', 'Alto Hospicio', 'Pozo Almonte', 'Camiña', 'Colchane', 'Huara', 'Pica'] },
+        { nombre: 'Antofagasta', comunas: ['Antofagasta', 'Mejillones', 'Sierra Gorda', 'Taltal', 'Calama', 'Ollagüe', 'San Pedro de Atacama', 'Tocopilla', 'María Elena'] },
+        { nombre: 'Atacama', comunas: ['Copiapó', 'Caldera', 'Tierra Amarilla', 'Chañaral', 'Diego de Almagro', 'Vallenar', 'Huasco', 'Freirina', 'Alto del Carmen'] },
+        { nombre: 'Coquimbo', comunas: ['La Serena', 'Coquimbo', 'Andacollo', 'La Higuera', 'Paiguano', 'Vicuña', 'Illapel', 'Canela', 'Los Vilos', 'Salamanca', 'Ovalle', 'Combarbalá', 'Monte Patria', 'Punitaqui', 'Río Hurtado'] },
+        { nombre: 'Valparaíso', comunas: ['Valparaíso', 'Viña del Mar', 'Concón', 'Quintero', 'Puchuncaví', 'Quilpué', 'Villa Alemana', 'Limache', 'Olmué', 'Casablanca', 'San Antonio', 'Cartagena', 'El Tabo', 'El Quisco', 'Algarrobo', 'Santo Domingo', 'Isla de Pascua', 'Juan Fernández', 'San Felipe', 'Catemu', 'Llaillay', 'Panquehue', 'Putaendo', 'Santa María', 'Los Andes', 'Calle Larga', 'Rinconada', 'San Esteban', 'La Calera', 'La Cruz', 'Nogales', 'Hijuelas', 'Petorca', 'Cabildo', 'Papudo', 'Zapallar'] },
+        { nombre: 'Metropolitana de Santiago', comunas: ['Santiago', 'Cerrillos', 'Cerro Navia', 'Conchalí', 'El Bosque', 'Estación Central', 'Huechuraba', 'Independencia', 'La Cisterna', 'La Florida', 'La Granja', 'La Pintana', 'La Reina', 'Las Condes', 'Lo Barnechea', 'Lo Espejo', 'Lo Prado', 'Macul', 'Maipú', 'Ñuñoa', 'Pedro Aguirre Cerda', 'Peñalolén', 'Providencia', 'Pudahuel', 'Quilicura', 'Quinta Normal', 'Recoleta', 'Renca', 'San Joaquín', 'San Miguel', 'San Ramón', 'Vitacura', 'Puente Alto', 'Pirque', 'San José de Maipo', 'Colina', 'Lampa', 'Tiltil', 'San Bernardo', 'Buin', 'Calera de Tango', 'Paine', 'Melipilla', 'Alhué', 'Curacaví', 'María Pinto', 'San Pedro', 'Talagante', 'El Monte', 'Isla de Maipo', 'Padre Hurtado', 'Peñaflor'] },
+        { nombre: 'Libertador General Bernardo O’Higgins', comunas: ['Rancagua', 'Machalí', 'Graneros', 'Mostazal', 'Codegua', 'Rengo', 'Malloa', 'Requínoa', 'Olivar', 'Doñihue', 'Coltauco', 'Coinco', 'Quinta de Tilcoco', 'San Vicente', 'Pichidegua', 'Peumo', 'Las Cabras', 'Cachapoal', 'San Fernando', 'Chimbarongo', 'San Vicente', 'Placilla', 'Nancagua', 'Palmilla', 'Peralillo', 'Pumanque', 'Santa Cruz', 'Lolol', 'Paredones', 'Pichilemu', 'La Estrella', 'Marchigüe'] },
+        { nombre: 'Maule', comunas: ['Talca', 'San Clemente', 'Pelarco', 'Pencahue', 'Maule', 'San Rafael', 'Curepto', 'Constitución', 'Empedrado', 'Río Claro', 'Colbún', 'Linares', 'San Javier', 'Villa Alegre', 'Yerbas Buenas', 'Longaví', 'Retiro', 'Parral', 'Cauquenes', 'Chanco', 'Pelluhue'] },
+        { nombre: 'Ñuble', comunas: ['Chillán', 'Chillán Viejo', 'Bulnes', 'Cobquecura', 'Coelemu', 'Coihueco', 'El Carmen', 'Ninhue', 'Ñiquén', 'Pemuco', 'Pinto', 'Quillón', 'Quirihue', 'Ránquil', 'San Carlos', 'San Fabián', 'San Ignacio', 'San Nicolás', 'Treguaco', 'Yungay'] },
+        { nombre: 'Biobío', comunas: ['Concepción', 'Coronel', 'Chiguayante', 'Florida', 'Hualqui', 'Lota', 'Penco', 'San Pedro de la Paz', 'Santa Juana', 'Talcahuano', 'Tomé', 'Hualpén', 'Lebu', 'Arauco', 'Cañete', 'Contulmo', 'Curanilahue', 'Los Álamos', 'Tirúa', 'Los Ángeles', 'Antuco', 'Cabrero', 'Laja', 'Mulchén', 'Nacimiento', 'Negrete', 'Quilaco', 'Quilleco', 'San Rosendo', 'Santa Bárbara', 'Tucapel', 'Yumbel', 'Alto Biobío'] },
+        { nombre: 'La Araucanía', comunas: ['Temuco', 'Carahue', 'Cunco', 'Curarrehue', 'Freire', 'Galvarino', 'Gorbea', 'Lautaro', 'Loncoche', 'Melipeuco', 'Nueva Imperial', 'Padre Las Casas', 'Perquenco', 'Pitrufquén', 'Pucón', 'Saavedra', 'Teodoro Schmidt', 'Toltén', 'Vilcún', 'Villarrica', 'Angol', 'Collipulli', 'Ercilla', 'Lonquimay', 'Los Sauces', 'Purén', 'Renaico', 'Traiguén', 'Victoria'] },
+        { nombre: 'Los Ríos', comunas: ['Valdivia', 'Corral', 'Lanco', 'Los Lagos', 'Máfil', 'Mariquina', 'Paillaco', 'Panguipulli', 'La Unión', 'Futrono', 'Lago Ranco', 'Río Bueno'] },
+        { nombre: 'Los Lagos', comunas: ['Puerto Montt', 'Calbuco', 'Cochamó', 'Fresia', 'Los Muermos', 'Maullín', 'Puerto Varas', 'Castro', 'Chonchi', 'Curaco de Vélez', 'Dalcahue', 'Puqueldón', 'Queilén', 'Quellón', 'Quemchi', 'Quinchao', 'Osorno', 'Puerto Octay', 'Purranque', 'Puyehue', 'Río Negro', 'San Juan de la Costa', 'San Pablo'] },
+        { nombre: 'Aysén del General Carlos Ibáñez del Campo', comunas: ['Coyhaique', 'Lago Verde', 'Aysén', 'Cisnes', 'Guaitecas', 'Río Ibáñez', 'Chile Chico', 'Cochrane', 'O’Higgins', 'Tortel'] },
+        { nombre: 'Magallanes y de la Antártica Chilena', comunas: ['Punta Arenas', 'Laguna Blanca', 'Río Verde', 'San Gregorio', 'Cabo de Hornos', 'Antártica', 'Porvenir', 'Primavera', 'Timaukel', 'Natales', 'Torres del Paine'] }
+    ]
+    ,cargarRegiones: function() {
+        const regionSelect = document.getElementById('region');
+        regionSelect.innerHTML = '<option value="">Seleccione...</option>';
+        this.regiones.forEach(r => {
+            const opt = document.createElement('option');
+            opt.value = r.nombre;
+            opt.textContent = r.nombre;
+            regionSelect.appendChild(opt);
+        });
+    }
+    ,cargarComunas: function() {
+        const regionSelect = document.getElementById('region');
+        const comunaSelect = document.getElementById('comuna');
+        comunaSelect.innerHTML = '<option value="">Seleccione...</option>';
+        const region = this.regiones.find(r => r.nombre === regionSelect.value);
+        if (region) {
+            region.comunas.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c;
+                opt.textContent = c;
+                comunaSelect.appendChild(opt);
+            });
+        }
+    }
 };
 
 // Ejemplo de uso en HTML:
+// Función para redireccionar a admin.html si las credenciales son de admin
+function redirectIfAdminLogin(email, password) {
+    // Credenciales de admin (puedes ajustar según tu lógica)
+    const adminEmail = 'admin@levelup.com';
+    const adminPassword = 'admin123';
+    if (email === adminEmail && password === adminPassword) {
+        window.location.href = 'admin.html';
+        return true;
+    }
+    return false;
+}
 /*
 <button onclick="LevelUpGamer.goToHome()">Ir a Inicio</button>
 <button onclick="LevelUpGamer.goToProduct('juego-catan')">Ver Juego Catan</button>
