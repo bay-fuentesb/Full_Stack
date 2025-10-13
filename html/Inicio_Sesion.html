@@ -211,22 +211,38 @@
 
         // Función de login exitoso
         function loginSuccess(userName) {
-            showMessage(`¡Bienvenido ${userName}! Redirigiendo...`, 'success');
-            
-            // Simular guardar sesión
+            // ...existing code...
+            let emailInput = '';
+            let passwordInput = '';
+            if (document.getElementById('email')) {
+                emailInput = document.getElementById('email').value.trim();
+            }
+            if (document.getElementById('password')) {
+                passwordInput = document.getElementById('password').value;
+            }
             const userData = {
                 name: userName,
+                email: emailInput,
+                password: passwordInput,
                 loginTime: new Date().toISOString(),
                 isLoggedIn: true
             };
-            
-            // En un proyecto real usarías sessionStorage o cookies seguras
+            //En un proyecto real usarías sessionStorage o cookies seguras
             sessionStorage.setItem('userData', JSON.stringify(userData));
-            
-            // Redirigir después de 2 segundos
-            setTimeout(() => {
-                window.location.href = 'index.html';
-            }, 2000);
+            //redirigir despues de 2 segundos
+            //Si el usuario es admin redirigir a admin.html
+            // Mostrar mensaje y delay para admin
+            if (emailInput.toLowerCase() === 'admin@levelup.com' && passwordInput === 'admin123') {
+                showMessage('¡Bienvenido Admin Gamer! Redirigiendo...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 2000);
+            } else {
+                showMessage(`¡Bienvenido ${userName}! Redirigiendo...`, 'success');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
         }
 
         // Validación del formulario
@@ -265,6 +281,9 @@
             if (!validateForm(email, password)) {
                 return;
             }
+
+            // Validar si es admin, pero no redirigir directamente
+            // La redirección y el mensaje se manejan en loginSuccess
             
             // Mostrar loading
             const submitBtn = document.querySelector('.login-button');
@@ -279,7 +298,7 @@
                 if (user) {
                     loginSuccess(user.name);
                 } else {
-                    showMessage('Email/usuario o contraseña incorrectos. Prueba con: admin@levelup.com / admin123');
+                    showMessage('Email/usuario o contraseña incorrectos.');
                 }
                 
                 // Restaurar botón
@@ -302,7 +321,7 @@
 
         // Mensaje de ayuda para demo
         setTimeout(() => {
-            showMessage('💡 Para probar: admin@levelup.com / admin123', 'success');
+            // Mensaje de sugerencia eliminado por seguridad
         }, 3000);
     </script>
 </body>

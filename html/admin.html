@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../CSS/estilo.css">
+    <title>Panel de Administrador - Level-Up Gamer</title>
+</head>
+<body>
+    <header>
+        <!-- Logo y nombre del sitio -->
+        <div class="logo">
+            <span id="texto_Encabezado">Level-up_gamer</span>
+            <img src="../img/Level-up_gamer.png" alt="Logo" class="logo-img">
+        </div>
+        <!-- Barra de navegación principal -->
+        <nav class="main-nav">
+            <ul>
+                <li><a id="texto_Encabezado" href="index.html">Home</a></li>
+                <li><a id="texto_Encabezado" href="Productos.html">Productos</a></li>
+                <li><a id="texto_Encabezado" href="#nosotros">Nosotros</a></li>
+                <li><a id="texto_Encabezado" href="Blog.html">Blogs</a></li>
+                <li><a id="texto_Encabezado" href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <!-- Opción para cerrar sesión como administrador -->
+        <div class="user-options">
+            <a href="#logout" onclick="LevelUpGamer.logoutAdmin()">Cerrar sesión</a>
+        </div>
+    </header>
+    <main>
+        <section class="admin-panel" style="max-width: 600px; margin: 40px auto; background: #1E90FF; border-radius: 18px; box-shadow: 0 8px 32px rgba(0,0,0,0.25); padding: 40px 32px; text-align: center;">
+            <!-- Título principal del panel -->
+            <h1 style="color: #39FF14; font-family: 'Orbitron', sans-serif; font-size: 2.5rem; margin-bottom: 10px;">Panel de Administrador</h1>
+            <!-- Mensaje de bienvenida -->
+            <p style="color: #fff; font-size: 1.2rem; margin-bottom: 30px;">Bienvenido, <span style="color:#39FF14;font-weight:bold;">Admin</span>. Aquí puedes gestionar productos y usuarios.</p>
+            <!-- Botones para acceder a las vistas de gestión -->
+            <div class="admin-actions" style="display: flex; justify-content: center; gap: 32px; margin: 30px 0;">
+                <button class="button" style="padding: 28px 48px; font-size: 1.5rem; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 8px #0008;" onclick="window.location.href='gestion_productos.html'">
+                    <span style="font-size:2rem;">🛒</span> Productos
+                </button>
+                <button class="button" style="padding: 28px 48px; font-size: 1.5rem; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 8px #0008;" onclick="window.location.href='gestion_usuarios.html'">
+                    <span style="font-size:2rem;">👤</span> Usuarios
+                </button>
+            </div>
+            <!-- Contenedor dinámico para mostrar contenido adicional -->
+            <div id="adminContent" style="margin-top: 30px;"></div>
+        </section>
+    </main>
+    <footer>
+        <!-- Footer con información y métodos de pago -->
+        <div class="footer-content">
+            <div class="footer-left">
+                <h3>Level-Up Gamer</h3>
+                <div class="payment-methods">
+                    <div class="payment-icon visa">VISA</div>
+                    <div class="payment-icon mastercard">Mastercard</div>
+                    <div class="payment-icon amex">AMEX</div>
+                </div>
+            </div>
+            <div class="footer-center">
+                <div class="categories">
+                    <a href="#consolas">Consolas</a>
+                    <span class="separator">|</span>
+                    <a href="#accesorios">Accesorios</a>
+                    <span class="separator">|</span>
+                    <a href="#computadores">Computadores</a>
+                </div>
+            </div>
+            <div class="footer-right">
+                <!-- Newsletter eliminado en admin.html -->
+            </div>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+    <script>
+        // Funciones de ejemplo para el panel admin (solo añadidas, legacy intacto)
+        // Inicializa el objeto global si no existe
+        window.LevelUpGamer = window.LevelUpGamer || {};
+        // Muestra la vista de gestión de productos en el panel
+        window.LevelUpGamer.showProductManager = function() {
+            document.getElementById('adminContent').innerHTML = '<h2>Gestión de Productos</h2><p>Aquí puedes agregar, editar o eliminar productos.</p>';
+        };
+        // Muestra la vista de gestión de usuarios en el panel
+        window.LevelUpGamer.showUserManager = function() {
+            document.getElementById('adminContent').innerHTML = '<h2>Gestión de Usuarios</h2><p>Aquí puedes ver y administrar usuarios registrados.</p>';
+        };
+        // Muestra la vista de gestión de pedidos en el panel
+        window.LevelUpGamer.showOrderManager = function() {
+            document.getElementById('adminContent').innerHTML = '<h2>Gestión de Pedidos</h2><p>Aquí puedes revisar y gestionar pedidos realizados.</p>';
+        };
+        // Cierra la sesión del administrador y redirige al login.
+        window.LevelUpGamer.logoutAdmin = function() {
+            window.location.href = 'Inicio_Sesion.html';
+        };
+    </script>
+</body>
+</html>
+<!-- comentario git push rama remota-->
