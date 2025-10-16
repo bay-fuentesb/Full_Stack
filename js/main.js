@@ -1,3 +1,200 @@
+// --- INICIO BLOQUE LEGACY ---
+// Funciones de navegación para Level-Up Gamer
+function testJavaScript() {
+    console.log('JavaScript está funcionando correctamente');
+    alert('JavaScript funciona!');
+}
+function goToInfoBlog() {
+    window.location.href = 'info_Blog.html';
+}
+function goToHome() {
+    window.location.href = 'html/index.html';
+}
+function goToProducts() {
+    window.location.href = 'Productos.html';
+}
+function goToLogin() {
+    window.location.href = 'Inicio_Sesion.html';
+}
+function goToProduct(productId) {
+    window.location.href = `producto.html?id=${productId}`;
+}
+function goToContact() {
+    window.location.href = '#contacto';
+}
+function goToAbout() {
+    window.location.href = '#nosotros';
+}
+function goToBlogs() {
+    window.location.href = '#blogs';
+}
+function goToRegister() {
+    window.location.href = 'Registro.html';
+}
+function goToCart() {
+    window.location.href = 'carrito.html';
+}
+function navigateTo(url) {
+    window.location.href = url;
+}
+function navigateWithParams(baseUrl, params) {
+    const url = new URL(baseUrl, window.location.origin);
+    Object.keys(params).forEach(key => {
+        url.searchParams.append(key, params[key]);
+    });
+    window.location.href = url.toString();
+}
+function openInNewTab(url) {
+    window.open(url, '_blank');
+}
+function goBack() {
+    window.history.back();
+}
+function goForward() {
+    window.history.forward();
+}
+function reloadPage() {
+    window.location.reload();
+}
+function navigateWithConfirmation(url, message = '¿Estás seguro de que quieres salir?') {
+    if (confirm(message)) {
+        window.location.href = url;
+    }
+}
+function goToSection(sectionId) {
+    const element = document.getElementById(sectionId);
+    if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+    } else {
+        window.location.href = `#${sectionId}`;
+    }
+}
+function navigateWithAnimation(url, animationClass = 'fade-out') {
+    const body = document.body;
+    body.classList.add(animationClass);
+    setTimeout(() => {
+        window.location.href = url;
+    }, 300);
+}
+function canNavigate() {
+    return true;
+}
+function navigateWithValidation(url, validator) {
+    if (validator && !validator()) {
+        alert('No se puede navegar en este momento');
+        return false;
+    }
+    window.location.href = url;
+    return true;
+}
+function goToProductsByCategory(category) {
+    const categoryUrls = {
+        'consolas': 'Productos.html?categoria=consolas',
+        'accesorios': 'Productos.html?categoria=accesorios',
+        'computadores': 'Productos.html?categoria=computadores',
+        'juegos': 'Productos.html?categoria=juegos'
+    };
+    const url = categoryUrls[category] || 'Productos.html';
+    window.location.href = url;
+}
+function navigateWithData(url, data) {
+    if (data) {
+        localStorage.setItem('navigationData', JSON.stringify(data));
+    }
+    window.location.href = url;
+}
+function getNavigationData() {
+    const data = localStorage.getItem('navigationData');
+    if (data) {
+        localStorage.removeItem('navigationData');
+        return JSON.parse(data);
+    }
+    return null;
+}
+function navigateWithDelay(url, delay = 1000, message = '') {
+    if (message) {
+        alert(message);
+    }
+    setTimeout(() => {
+        window.location.href = url;
+    }, delay);
+}
+window.LevelUpGamer = window.LevelUpGamer || {};
+Object.assign(window.LevelUpGamer, {
+    testJavaScript,
+    goToHome,
+    goToProducts,
+    goToRegister,
+    goToProduct,
+    goToContact,
+    goToAbout,
+    goToBlogs,
+    goToLogin,
+    goToCart,
+    navigateTo,
+    navigateWithParams,
+    openInNewTab,
+    goBack,
+    goForward,
+    reloadPage,
+    navigateWithConfirmation,
+    goToSection,
+    navigateWithAnimation,
+    canNavigate,
+    navigateWithValidation,
+    goToProductsByCategory,
+    navigateWithData,
+    getNavigationData,
+    navigateWithDelay
+});
+// --- FIN BLOQUE LEGACY ---
+function removeFromCart(index) {
+    const cart = getCart();
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    if (typeof updateCartCount === 'function') updateCartCount();
+    if (typeof updateCartCountGlobal === 'function') updateCartCountGlobal();
+    if (typeof updateCartCountGlobal === 'function') updateCartCountGlobal();
+}
+window.LevelUpGamer.removeFromCart = removeFromCart;
+function clearCart() {
+    localStorage.removeItem('cart');
+    if (typeof updateCartCount === 'function') updateCartCount();
+    if (typeof updateCartCountGlobal === 'function') updateCartCountGlobal();
+    if (typeof updateCartCountGlobal === 'function') updateCartCountGlobal();
+}
+window.LevelUpGamer.clearCart = clearCart;
+function getCart() {
+    return JSON.parse(localStorage.getItem('cart')) || [];
+}
+window.LevelUpGamer.getCart = getCart;
+function updateCartCount() {
+    const cart = getCart();
+    document.querySelectorAll('a[href="carrito.html"]').forEach(el => {
+        el.textContent = `Carrito (${cart.reduce((acc, item) => acc + (item.quantity || 1), 0)})`;
+    });
+}
+window.LevelUpGamer.updateCartCount = updateCartCount;
+function updateCartCountGlobal() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    document.querySelectorAll('#cart-count').forEach(el => {
+        el.textContent = cart.reduce((acc, item) => acc + (item.quantity || 1), 0);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', updateCartCountGlobal);
+window.addEventListener('storage', updateCartCountGlobal);
+window.LevelUpGamer.updateCartCountGlobal = updateCartCountGlobal;
+function updateCartCountGlobal() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    document.querySelectorAll('#cart-count').forEach(el => {
+        el.textContent = cart.reduce((acc, item) => acc + (item.quantity || 1), 0);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', updateCartCountGlobal);
+window.addEventListener('storage', updateCartCountGlobal);
+window.LevelUpGamer.updateCartCountGlobal = updateCartCountGlobal;
 // Funciones de navegación para Level-Up Gamer
 
 // Función de prueba para verificar que JavaScript funciona
@@ -54,12 +251,7 @@ function goToRegister() {
 
 // Función para ir al carrito
 function goToCart() {
-    // Abrir el modal del carrito si existe
-    if (typeof showCartModal === 'function') {
-        showCartModal();
-    } else {
-        window.location.href = '#cart';
-    }
+    window.location.href = 'carrito.html';
 }
 
 // Función genérica para navegar a cualquier URL
@@ -331,6 +523,49 @@ function redirectIfAdminLogin(email, password) {
     }
     return false;
 }
+
+// Función para añadir producto al carrito
+function addToCart(product) {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    // Buscar si el producto ya existe (por nombre y precio)
+    const idx = cart.findIndex(p => p.name === product.name && p.price === product.price);
+    if (idx !== -1) {
+        // Si existe, incrementar cantidad
+        cart[idx].quantity = (cart[idx].quantity || 1) + 1;
+    } else {
+        // Si no existe, agregar con cantidad 1
+        cart.push({ ...product, quantity: 1 });
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    if (typeof updateCartCount === 'function') updateCartCount();
+    if (typeof updateCartCountGlobal === 'function') updateCartCountGlobal();
+    alert(`Producto añadido: ${product.name}`);
+}
+function getCart() {
+    return JSON.parse(localStorage.getItem('cart')) || [];
+}
+function removeFromCart(index) {
+    const cart = getCart();
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    if (typeof updateCartCount === 'function') updateCartCount();
+}
+function clearCart() {
+    localStorage.removeItem('cart');
+    if (typeof updateCartCount === 'function') updateCartCount();
+}
+function updateCartCount() {
+    const cart = getCart();
+    document.querySelectorAll('#cart-count').forEach(el => {
+        el.textContent = cart.reduce((acc, item) => acc + (item.quantity || 1), 0);
+    });
+}
+
+window.LevelUpGamer.addToCart = addToCart;
+window.LevelUpGamer.getCart = getCart;
+window.LevelUpGamer.removeFromCart = removeFromCart;
+window.LevelUpGamer.clearCart = clearCart;
+window.LevelUpGamer.updateCartCount = updateCartCount;
 /*
 <button onclick="LevelUpGamer.goToHome()">Ir a Inicio</button>
 <button onclick="LevelUpGamer.goToProduct('juego-catan')">Ver Juego Catan</button>

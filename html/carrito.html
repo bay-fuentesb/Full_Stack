@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../CSS/estilo.css">
+    <title>Carrito - Level-Up Gamer</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span id="texto_Encabezado">Level-up_gamer</span>
+            <img src="../img/Level-up_gamer.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a id="texto_Encabezado" href="index.html">Home</a></li>
+                <li><a id="texto_Encabezado" href="Productos.html">Productos</a></li>
+                <li><a id="texto_Encabezado" href="nosotros.html">Nosotros</a></li>
+                <li><a id="texto_Encabezado" href="Blog.html">Blogs</a></li>
+                <li><a id="texto_Encabezado" href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="user-options">
+            <a id="texto_Encabezado" href="#login" onclick="LevelUpGamer.goToLogin()">Iniciar sesión</a>
+            <a id="texto_Encabezado" href="#register" onclick="LevelUpGamer.goToRegister()">Registrar usuario</a>
+            <a id="texto_Encabezado" href="carrito.html">Carrito (0)</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a> > <span>Carrito</span>
+        </div>
+        <section class="cart-section">
+            <h2>Tu Carrito</h2>
+            <div id="cart-items">
+                <!-- Los productos del carrito se mostrarán aquí -->
+            </div>
+            <div class="cart-total">
+                <h3 style="color: white;">Total: <span id="cart-total"></span></h3>
+            </div>
+            <hr>
+            <h3>Datos del comprador</h3>
+            <form id="buyer-form" class="buyer-form" autocomplete="on" style="background:#222;padding:16px;border-radius:8px;margin-bottom:16px;">
+                <div class="form-group">
+                    <label for="nombre">Nombre*</label>
+                    <input type="text" id="nombre" name="nombre" required maxlength="40" class="form-input" placeholder="Ej: Juan">
+                </div>
+                <div class="form-group">
+                    <label for="apellido">Apellido*</label>
+                    <input type="text" id="apellido" name="apellido" required maxlength="40" class="form-input" placeholder="Ej: Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="rut">RUT*</label>
+                    <input type="text" id="rut" name="rut" required maxlength="12" class="form-input" placeholder="Ej: 12.345.678-9">
+                </div>
+                <div class="form-group">
+                    <label for="correo">Correo electrónico*</label>
+                    <input type="email" id="correo" name="correo" required maxlength="60" class="form-input" placeholder="Ej: correo@dominio.cl">
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono*</label>
+                    <input type="tel" id="telefono" name="telefono" required maxlength="12" class="form-input" placeholder="Ej: +56912345678">
+                </div>
+                <div class="form-group">
+                    <label for="direccion">Dirección*</label>
+                    <input type="text" id="direccion" name="direccion" required maxlength="80" class="form-input" placeholder="Ej: Av. Providencia 1234">
+                </div>
+                <div class="form-group">
+                    <label for="region">Región*</label>
+                    <select id="region" name="region" required class="form-select"></select>
+                </div>
+                <div class="form-group">
+                    <label for="comuna">Comuna*</label>
+                    <select id="comuna" name="comuna" required class="form-select"></select>
+                </div>
+            </form>
+            <div class="cart-actions">
+                <button class="button" onclick="checkoutCart()">Finalizar compra</button>
+                <button class="button" onclick="clearCart()">Vaciar carrito</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                <h3>Level-Up Gamer</h3>
+                <div class="payment-methods">
+                    <div class="payment-icon visa">VISA</div>
+                    <div class="payment-icon mastercard">Mastercard</div>
+                    <div class="payment-icon amex">AMEX</div>
+                </div>
+            </div>
+            <div class="footer-center">
+                <div class="categories">
+                    <a href="#consolas">Consolas</a>
+                    <span class="separator">|</span>
+                    <a href="#accesorios">Accesorios</a>
+                    <span class="separator">|</span>
+                    <a href="#computadores">Computadores</a>
+                </div>
+            </div>
+            <div class="footer-right">
+                <h4>¡Mantente al día! Únete a nuestro Newsletter.</h4>
+                <div class="newsletter">
+                    <input type="email" placeholder="Enter Email">
+                    <button class="subscribe-btn">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Función para mostrar el carrito
+        function renderCart() {
+            const cartItemsDiv = document.getElementById('cart-items');
+            const cartTotalSpan = document.getElementById('cart-total');
+            cartItemsDiv.innerHTML = '';
+            if (!window.LevelUpGamer || typeof window.LevelUpGamer.getCart !== 'function') {
+                cartItemsDiv.innerHTML = '<p style="color:red">Error: No se pudo cargar el carrito. Verifica que main.js esté correctamente enlazado.</p>';
+                cartTotalSpan.textContent = '$0 CLP';
+                return;
+            }
+            // SIEMPRE tomar el carrito desde localStorage
+            const cart = window.LevelUpGamer.getCart();
+            let total = 0;
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p>Tu carrito está vacío.</p>';
+                cartTotalSpan.textContent = '$0 CLP';
+                return;
+            }
+            cart.forEach((item, idx) => {
+                // Asegura que la cantidad exista y se mantenga en localStorage
+                if (!item.quantity || item.quantity < 1) item.quantity = 1;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <span>${item.name}</span>
+                    <span>$${item.price.toLocaleString()} CLP</span>
+                    <input type="number" min="1" value="${item.quantity}" style="width:50px;" data-idx="${idx}">
+                    <span>Subtotal: $${(item.price * item.quantity).toLocaleString()} CLP</span>
+                    <button class="button" onclick="removeFromCart(${idx})">Eliminar</button>
+                `;
+                cartItemsDiv.appendChild(itemDiv);
+                total += item.price * item.quantity;
+            });
+            cartTotalSpan.textContent = `$${total.toLocaleString()} CLP`;
+            // Asignar evento input dinámico para actualizar cantidad y total en tiempo real
+            document.querySelectorAll('#cart-items input[type="number"]').forEach(input => {
+                input.addEventListener('input', function() {
+                    const idx = parseInt(this.getAttribute('data-idx'));
+                    const cart = window.LevelUpGamer.getCart();
+                    const cantidad = Math.max(1, parseInt(this.value));
+                    cart[idx].quantity = cantidad;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    if (window.LevelUpGamer && typeof window.LevelUpGamer.updateCartCount === 'function') {
+                        window.LevelUpGamer.updateCartCount();
+                    }
+                    // Recalcular solo el subtotal y el total sin recargar todo el carrito
+                    this.nextElementSibling.textContent = `Subtotal: $${(cart[idx].price * cantidad).toLocaleString()} CLP`;
+                    // Recalcular el total general
+                    const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+                    document.getElementById('cart-total').textContent = `$${total.toLocaleString()} CLP`;
+                });
+            });
+        // Actualizar cantidad de producto
+        function updateQuantity(index, value) {
+            // Ya no se usa, la lógica está en el evento input dinámico
+        }
+        }
+
+        // Eliminar producto del carrito
+        function removeFromCart(index) {
+            window.LevelUpGamer.removeFromCart(index);
+            renderCart();
+        }
+
+        // Vaciar carrito
+        function clearCart() {
+            window.LevelUpGamer.clearCart();
+            renderCart();
+        }
+
+        // Finalizar compra
+        function checkoutCart() {
+            const cart = window.LevelUpGamer.getCart();
+            if (cart.length === 0) {
+                alert('El carrito está vacío.');
+                return;
+            }
+            alert('¡Gracias por tu compra!');
+            clearCart();
+        }
+
+        window.onload = function() {
+            renderCart();
+            if (window.LevelUpGamer && typeof window.LevelUpGamer.updateCartCount === 'function') {
+                window.LevelUpGamer.updateCartCount();
+            }
+            // Cargar regiones y comunas desde main.js si existe
+            if (window.LevelUpGamer && typeof window.LevelUpGamer.cargarRegiones === 'function') {
+                window.LevelUpGamer.cargarRegiones();
+                document.getElementById('region').addEventListener('change', function() {
+                    window.LevelUpGamer.cargarComunas();
+                });
+            }
+        };
+    </script>
+</body>
+</html>

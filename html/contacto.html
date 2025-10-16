@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../CSS/estilo.css">
+    <title>Contacto - Level-Up Gamer</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span id="texto_Encabezado">Level-up_gamer</span>
+            <img src="../img/Level-up_gamer.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a id="texto_Encabezado" href="index.html">Home</a></li>
+                <li><a id="texto_Encabezado" href="Productos.html">Productos</a></li>
+                <li><a id="texto_Encabezado" href="nosotros.html">Nosotros</a></li>
+                <li><a id="texto_Encabezado" href="Blog.html">Blogs</a></li>
+                <li><a id="texto_Encabezado" href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="user-options">
+            <a id="texto_Encabezado" href="Inicio_Sesion.html">Iniciar sesión</a>
+            <a id="texto_Encabezado" href="Registro.html">Registrar usuario</a>
+            <a id="texto_Encabezado" href="carrito.html">Carrito (0)</a>
+        </div>
+    </header>
+    <main>
+        <section class="contact-section" style="max-width:600px;margin:40px auto;padding:32px;background:#222;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.15);color:#fff;">
+            <h1 style="color:#39FF14;text-align:center;">Contáctanos</h1>
+            <p style="text-align:center;">¿Tienes dudas, sugerencias o necesitas ayuda? Completa el formulario y nuestro equipo te responderá a la brevedad.</p>
+            <form id="contact-form" autocomplete="on" style="margin-top:24px;">
+                <div class="form-group">
+                    <label for="nombre">Nombre*</label>
+                    <input type="text" id="nombre" name="nombre" required maxlength="40" class="form-input" placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico*</label>
+                    <input type="email" id="email" name="email" required maxlength="60" class="form-input" placeholder="tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="asunto">Asunto*</label>
+                    <input type="text" id="asunto" name="asunto" required maxlength="80" class="form-input" placeholder="Motivo de contacto">
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje*</label>
+                    <textarea id="mensaje" name="mensaje" required maxlength="500" class="form-input" placeholder="Escribe tu mensaje aquí" rows="5"></textarea>
+                </div>
+                <button type="submit" class="button" style="margin-top:16px;width:100%;background:#39FF14;color:#222;font-weight:bold;">Enviar mensaje</button>
+            </form>
+            <div style="margin-top:32px;text-align:center;">
+                <p><strong>Email:</strong> contacto@levelupgamer.cl</p>
+                <p><strong>Teléfono:</strong> +56 9 1234 5678</p>
+                <p><strong>Instagram:</strong> <a href="https://instagram.com/levelupgamer" target="_blank" style="color:#39FF14;">@levelupgamer</a></p>
+                <p><strong>Facebook:</strong> <a href="https://facebook.com/levelupgamer" target="_blank" style="color:#39FF14;">facebook.com/levelupgamer</a></p>
+            </div>
+        </section>
+    </main>
+    <footer style="text-align:center;padding:16px;background:#111;color:#39FF14;">
+        &copy; 2025 Level-Up Gamer. Todos los derechos reservados.
+    </footer>
+</body>
+</html>

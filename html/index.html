@@ -16,15 +16,15 @@
             <ul>
                 <li><a id="texto_Encabezado" href="index.html">Home</a></li>
                 <li><a id="texto_Encabezado" href="Productos.html">Productos</a></li>
-                <li><a id="texto_Encabezado" href="#nosotros">Nosotros</a></li>
+                <li><a id="texto_Encabezado" href="nosotros.html">Nosotros</a></li>
                 <li><a id="texto_Encabezado" href="Blog.html">Blogs</a></li>
-                <li><a id="texto_Encabezado" href="#contacto">Contacto</a></li>
+                <li><a id="texto_Encabezado" href="contacto.html">Contacto</a></li>
             </ul>
         </nav>
         <div class="user-options">
             <a id="texto_Encabezado" href="#login" onclick="LevelUpGamer.goToLogin()">Iniciar sesión</a>
             <a id="texto_Encabezado" href="#register" onclick="LevelUpGamer.goToRegister()">Registrar usuario</a>
-            <a id="texto_Encabezado" href="#cart" onclick="LevelUpGamer.goToCart()">Carrito</a>
+            <a id="texto_Encabezado" href="carrito.html">Carrito <span id="cart-count"></span></a>
         </div>
     </header>
     <main>
@@ -52,7 +52,7 @@
                     <p id="Texto-Simple-Cuerpo">Estrategia - 3-4 jugadores</p>
                     <span class="precio">$29.990 CLP</span>
                     <div class="product-buttons">
-                        <button class="add-to-cart" onclick="addToCart('Juego Catan', 29990)">Agregar al carrito</button>
+                        <button class="add-to-cart" onclick="LevelUpGamer.addToCart({ name: 'Juego Catan', price: 29990 })">Agregar al carrito</button>
                         <button class="view-product" onclick="LevelUpGamer.goToProduct('juego-catan')">Ver detalles</button>
                     </div>
                 </div>
@@ -67,7 +67,7 @@
                     <p id="Texto-Simple-Cuerpo">Estrategia - 2-5 jugadores</p>
                     <span class="precio">$38.000 CLP</span>
                     <div class="product-buttons">
-                        <button class="add-to-cart" onclick="addToCart('Juego Carcassonne', 38000)">Agregar al carrito</button>
+                        <button class="add-to-cart" onclick="LevelUpGamer.addToCart({ name: 'Juego Carcassonne', price: 38000 })">Agregar al carrito</button>
                         <button class="view-product" onclick="LevelUpGamer.goToProduct('juego-carcassonne')">Ver detalles</button>
                     </div>
                 </div>
@@ -82,7 +82,7 @@
                     <p id="Texto-Simple-Cuerpo">Control inalámbrico</p>
                     <span class="precio">$65.000 CLP</span>
                     <div class="product-buttons">
-                        <button class="add-to-cart" onclick="addToCart('Mando Xbox', 65000)">Agregar al carrito</button>
+                        <button class="add-to-cart" onclick="LevelUpGamer.addToCart({ name: 'Mando Xbox', price: 65000 })">Agregar al carrito</button>
                         <button class="view-product" onclick="LevelUpGamer.goToProduct('mando-xbox')">Ver detalles</button>
                     </div>
                 </div>
@@ -97,7 +97,7 @@
                     <p id="Texto-Simple-Cuerpo">Audifono Cloud</p>
                     <span class="precio">$79.990 CLP</span>
                     <div class="product-buttons">
-                        <button class="add-to-cart" onclick="addToCart('Audifonos Gamer', 79990)">Agregar al carrito</button>
+                        <button class="add-to-cart" onclick="LevelUpGamer.addToCart({ name: 'Audifonos Gamer', price: 79990 })">Agregar al carrito</button>
                         <button class="view-product" onclick="LevelUpGamer.goToProduct('audifonos-hyperx')">Ver detalles</button>
                     </div>
                 </div>
@@ -112,7 +112,7 @@
                     <p id="Texto-Simple-Cuerpo">Consola play Station</p>
                     <span class="precio">$549.990 CLP</span>
                     <div class="product-buttons">
-                        <button class="add-to-cart" onclick="addToCart('PlayStation 5', 549990)">Agregar al carrito</button>
+                        <button class="add-to-cart" onclick="LevelUpGamer.addToCart({ name: 'PlayStation 5', price: 549990 })">Agregar al carrito</button>
                         <button class="view-product" onclick="LevelUpGamer.goToProduct('playstation-5')">Ver detalles</button>
                     </div>
                 </div>
@@ -127,7 +127,7 @@
                     <p id="Texto-Simple-Cuerpo">RTX 4070 - Intel i7</p>
                     <span class="precio">$1.299.990 CLP</span>
                     <div class="product-buttons">
-                        <button class="add-to-cart" onclick="addToCart('PC Gaming ASUS ROG', 1299990)">Agregar al carrito</button>
+                        <button class="add-to-cart" onclick="LevelUpGamer.addToCart({ name: 'PC Gaming ASUS ROG', price: 1299990 })">Agregar al carrito</button>
                         <button class="view-product" onclick="LevelUpGamer.goToProduct('pc-gaming')">Ver detalles</button>
                     </div>
                 </div>
@@ -142,7 +142,7 @@
                     <p id="Texto-Simple-Cuerpo">Ergonómica con RGB</p>
                     <span class="precio">$349.990 CLP</span>
                     <div class="product-buttons">
-                        <button class="add-to-cart" onclick="addToCart('Silla Gaming', 349990)">Agregar al carrito</button>
+                        <button class="add-to-cart" onclick="LevelUpGamer.addToCart({ name: 'Silla Gaming', price: 349990 })">Agregar al carrito</button>
                         <button class="view-product" onclick="LevelUpGamer.goToProduct('silla-gaming')">Ver detalles</button>
                     </div>
                 </div>
@@ -157,7 +157,7 @@
                     <p id="Texto-Simple-Cuerpo">Mouse inalámbrico</p>
                     <span class="precio">$25.000 CLP</span>
                     <div class="product-buttons">
-                        <button class="add-to-cart" onclick="addToCart('Mouse Gaming', 25000)">Agregar al carrito</button>
+                        <button class="add-to-cart" onclick="LevelUpGamer.addToCart({ name: 'Mouse Gaming', price: 25000 })">Agregar al carrito</button>
                         <button class="view-product" onclick="LevelUpGamer.goToProduct('mouse-gaming')">Ver detalles</button>
                     </div>
                 </div>
@@ -222,8 +222,7 @@
         let cartTotal = 0;
 
         function addToCart(productName, price) {
-            cart.push({ name: productName, price: price });
-            cartTotal += price;
+            LevelUpGamer.addToCart({ name: productName, price: price });
             updateCartDisplay();
             showCartModal();
         }
